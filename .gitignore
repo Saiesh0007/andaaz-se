@@ -9,3 +9,4 @@ voiceover/build/
 voiceover/*.wav
 voiceover/*.mp4
 voiceover/*.mp3
+!voiceover/andaaz-se-demo.mp4
