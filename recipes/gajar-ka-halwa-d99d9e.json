@@ -1,0 +1,309 @@
+{
+  "id": "gajar-ka-halwa-d99d9e",
+  "title": "Gajar Ka Halwa",
+  "cook": "Nani",
+  "created": "2026-12-19T13:23:29",
+  "model": "qwen2.5:3b",
+  "seconds": 134,
+  "ingredients": [
+    {
+      "name": "carrots (gajar)",
+      "said": "ek kilo",
+      "amount": "1 kg",
+      "is_guess": false,
+      "confidence": "high",
+      "why": "\"ek kilo\" is an exact measure"
+    },
+    {
+      "name": "ghee",
+      "said": "thoda sa",
+      "amount": "~1 tbsp",
+      "is_guess": true,
+      "confidence": "medium",
+      "why": "\"thoda sa\" usually means a little for fat"
+    },
+    {
+      "name": "milk (doodh)",
+      "said": "aadha litre",
+      "amount": "1/2 litre",
+      "is_guess": false,
+      "confidence": "high",
+      "why": "\"aadha litre\" is an exact measure"
+    },
+    {
+      "name": "sugar (cheeni)",
+      "said": "andaaz se",
+      "amount": "~1/2 cup, then taste",
+      "is_guess": true,
+      "confidence": "low",
+      "why": "\"andaaz se\" usually means by feel / to taste for sweet"
+    },
+    {
+      "name": "khoya (milk solids)",
+      "said": "ek paav",
+      "amount": "250 g",
+      "is_guess": false,
+      "confidence": "high",
+      "why": "\"ek paav\" is an exact measure"
+    },
+    {
+      "name": "cardamom (elaichi)",
+      "said": "chaar paanch",
+      "amount": "4-5",
+      "is_guess": false,
+      "confidence": "high",
+      "why": "\"chaar paanch\" is an exact measure"
+    },
+    {
+      "name": "cashews (kaju)",
+      "said": "mutthi bhar",
+      "amount": "~1/4 cup (about 30 g)",
+      "is_guess": true,
+      "confidence": "medium",
+      "why": "\"mutthi bhar\" usually means a handful for nuts"
+    },
+    {
+      "name": "almonds (badam)",
+      "said": "mutthi bhar",
+      "amount": "~1/4 cup (about 30 g)",
+      "is_guess": true,
+      "confidence": "medium",
+      "why": "\"mutthi bhar\" usually means a handful for nuts"
+    },
+    {
+      "name": "raisins (kishmish)",
+      "said": "mutthi bhar",
+      "amount": "~1/4 cup (about 30 g)",
+      "is_guess": true,
+      "confidence": "medium",
+      "why": "\"mutthi bhar\" usually means a handful for nuts"
+    },
+    {
+      "name": "dry fruits (mewa)",
+      "said": "thoda sa",
+      "amount": "~2 tbsp",
+      "is_guess": true,
+      "confidence": "medium",
+      "why": "\"thoda sa\" usually means a little for nuts"
+    }
+  ],
+  "steps": [
+    "Peel and grate the carrots",
+    "Heat the ghee in a pan, add the grated carrots and stir until they soften",
+    "Add milk and cook until the milk is almost fully absorbed",
+    "Add sugar to taste",
+    "Keep stirring until the carrots are glossy and no longer raw",
+    "Add cardamom, cashews, almonds, and raisins",
+    "Stir until the ghee separates from the mixture",
+    "Add khoya and mix well",
+    "Add ghee and cardamom on top",
+    "Stir until the mixture is thick and glossy",
+    "Serve hot"
+  ],
+  "cues": [
+    {
+      "sentence": 9,
+      "step": 3,
+      "cue": "",
+      "dadi_said": "Aur ab dheemi aanch pe pakne do, jab tak saara doodh sukh na jaaye"
+    },
+    {
+      "sentence": 11,
+      "step": 3,
+      "cue": "",
+      "dadi_said": "Jab kadhai ke side chhodne lage na, tab samajh lena doodh sukh gaya"
+    },
+    {
+      "sentence": 6,
+      "step": 5,
+      "cue": "The carrots look glossy and no longer raw",
+      "dadi_said": "Jab tak gajar ka kachcha pan na chala jaaye aur woh chamakdaar si na dikhne lage, glossy, tab tak"
+    },
+    {
+      "sentence": 19,
+      "step": 7,
+      "cue": "",
+      "dadi_said": "Bas jab ghee kinaron se alag dikhne lage, toh samjho halwa taiyaar hai"
+    },
+    {
+      "sentence": 16,
+      "step": 9,
+      "cue": "Add ghee on top until it separates from the mixture",
+      "dadi_said": "Aur ek chammach ghee aur daal dena upar se, khushboo aayegi"
+    },
+    {
+      "sentence": 14,
+      "step": 10,
+      "cue": "",
+      "dadi_said": "Phir se pakao jab tak gaadha na ho jaaye"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "pantry_scan",
+      "args": {
+        "count": 10,
+        "vague": 6
+      },
+      "result": "Found 10 ingredients (6 with vague amounts): carrots (gajar) 'ek kilo', ghee 'thoda sa', milk (doodh) 'aadha litre', sugar (cheeni) 'andaaz se', khoya (milk solids) 'ek paav', cardamom (elaichi) 'chaar paanch', cashews (kaju) 'mutthi bhar', almonds (badam) 'mutthi bhar', raisins (kishmish) 'mutthi bhar', dry fruits (mewa) 'thoda sa'",
+      "by": "code",
+      "t": 1797666675.93
+    },
+    {
+      "tool": "add_ingredient",
+      "args": {
+        "ingredient": "carrots (gajar)",
+        "said": ""
+      },
+      "result": "'carrots (gajar)' is already on the list.",
+      "by": "agent",
+      "t": 1797666809.78
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "ghee",
+        "said": "thoda sa"
+      },
+      "result": "ghee: 'thoda sa' -> ~1 tbsp (guess, medium confidence). \"thoda sa\" usually means a little for fat",
+      "by": "agent",
+      "t": 1797666809.8
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "milk (doodh)",
+        "said": "aadha litre"
+      },
+      "result": "milk (doodh): 'aadha litre' -> 1/2 litre (exact). \"aadha litre\" is an exact measure",
+      "by": "agent",
+      "t": 1797666809.8
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "sugar (cheeni)",
+        "said": "andaaz se"
+      },
+      "result": "sugar (cheeni): 'andaaz se' -> ~1/2 cup, then taste (guess, low confidence). \"andaaz se\" usually means by feel / to taste for sweet",
+      "by": "agent",
+      "t": 1797666809.81
+    },
+    {
+      "tool": "record_steps",
+      "args": {
+        "dish_name": "Gajar Ka Halwa",
+        "count": 12
+      },
+      "result": "Saved 12 steps for Gajar Ka Halwa: 1. Peel and grate the carrots; 2. Heat the ghee in a pan, add the grated carrots and stir until they soften; 3. Add milk and cook until the milk is almost fully absorbed; 4. Add sugar to taste; 5. Keep stirring until the carrots are glossy and no longer raw; 6. Add milk until it is fully absorbed; 7. Add cardamom, cashews, almonds, and raisins; 8. Stir until the ghee separates from the mixture; 9. Add khoya and mix well; 10. Add ghee and cardamom on top; 11. Stir until the mixture is thick and glossy; 12. Serve hot",
+      "by": "agent",
+      "t": 1797666809.82
+    },
+    {
+      "tool": "flag_sensory_cue",
+      "args": {
+        "sentence_number": 6,
+        "cue": "The carrots look glossy and no longer raw",
+        "dadi_said": "Jab tak gajar ka kachcha pan na chala jaaye aur woh chamakdaar si na dikhne lage, glossy, tab tak"
+      },
+      "result": "Cue from sentence 6: The carrots look glossy and no longer raw",
+      "by": "agent",
+      "t": 1797666809.82
+    },
+    {
+      "tool": "flag_sensory_cue",
+      "args": {
+        "sentence_number": 16,
+        "cue": "Add ghee on top until it separates from the mixture",
+        "dadi_said": "Aur ek chammach ghee aur daal dena upar se, khushboo aayegi"
+      },
+      "result": "Cue from sentence 16: Add ghee on top until it separates from the mixture",
+      "by": "agent",
+      "t": 1797666809.82
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "cashews (kaju)",
+        "said": "mutthi bhar"
+      },
+      "result": "cashews (kaju): 'mutthi bhar' -> ~1/4 cup (about 30 g) (guess, medium confidence). \"mutthi bhar\" usually means a handful for nuts",
+      "by": "safety-net",
+      "t": 1797666809.85
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "almonds (badam)",
+        "said": "mutthi bhar"
+      },
+      "result": "almonds (badam): 'mutthi bhar' -> ~1/4 cup (about 30 g) (guess, medium confidence). \"mutthi bhar\" usually means a handful for nuts",
+      "by": "safety-net",
+      "t": 1797666809.85
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "raisins (kishmish)",
+        "said": "mutthi bhar"
+      },
+      "result": "raisins (kishmish): 'mutthi bhar' -> ~1/4 cup (about 30 g) (guess, medium confidence). \"mutthi bhar\" usually means a handful for nuts",
+      "by": "safety-net",
+      "t": 1797666809.86
+    },
+    {
+      "tool": "estimate_vague_quantity",
+      "args": {
+        "ingredient": "dry fruits (mewa)",
+        "said": "thoda sa"
+      },
+      "result": "dry fruits (mewa): 'thoda sa' -> ~2 tbsp (guess, medium confidence). \"thoda sa\" usually means a little for nuts",
+      "by": "safety-net",
+      "t": 1797666809.86
+    },
+    {
+      "tool": "record_steps",
+      "args": {},
+      "result": "Dropped repeated step: 'Add milk until it is fully absorbed'",
+      "by": "safety-net",
+      "t": 1797666809.86
+    },
+    {
+      "tool": "flag_sensory_cue",
+      "args": {
+        "sentence_number": 9
+      },
+      "result": "Her cue in sentence 9 attached to step 3",
+      "by": "safety-net",
+      "t": 1797666809.89
+    },
+    {
+      "tool": "flag_sensory_cue",
+      "args": {
+        "sentence_number": 11
+      },
+      "result": "Her cue in sentence 11 attached to step 3",
+      "by": "safety-net",
+      "t": 1797666809.89
+    },
+    {
+      "tool": "flag_sensory_cue",
+      "args": {
+        "sentence_number": 14
+      },
+      "result": "Her cue in sentence 14 attached to step 10",
+      "by": "safety-net",
+      "t": 1797666809.89
+    },
+    {
+      "tool": "flag_sensory_cue",
+      "args": {
+        "sentence_number": 19
+      },
+      "result": "Her cue in sentence 19 attached to step 7",
+      "by": "safety-net",
+      "t": 1797666809.89
+    }
+  ],
+  "transcript": "Haan beta, sun. Gajar ka halwa banana hai na, toh pehle ek kilo laal wali gajar lena, woh Delhi wali, sardi mein hi milti hai. Achhe se dho ke chheel lena aur kaddukas kar lena, mota wala side se. Haan.\n\nPhir kadhai mein thoda sa ghee daalna, aur gajar daal ke medium aanch pe bhoonte rehna. Chalate rehna, beech beech mein. Jab tak gajar ka kachcha pan na chala jaaye aur woh chamakdaar si na dikhne lage, glossy, tab tak. Lagbhag das minute.\n\nPhir doodh daalna, aadha litre, full cream wala. Aur ab dheemi aanch pe pakne do, jab tak saara doodh sukh na jaaye. Haan, isme time lagta hai, aadha ghanta, chalate rehna nahi toh neeche lag jaayega. Jab kadhai ke side chhodne lage na, tab samajh lena doodh sukh gaya.\n\nAb cheeni daalo, andaaz se. Cheeni daalte hi halwa phir se patla ho jaayega, ghabrana mat, woh paani chhodti hai. Phir se pakao jab tak gaadha na ho jaaye.\n\nEk paav khoya hai toh haath se masal ke daal dena, swaad double ho jaata hai. Aur ek chammach ghee aur daal dena upar se, khushboo aayegi.\n\nElaichi chaar paanch, kootke daalna. Aur kaju badam kishmish, mutthi bhar, thoda ghee mein halka sa bhoon ke. Bas jab ghee kinaron se alag dikhne lage, toh samjho halwa taiyaar hai. Garam garam khana, upar se thoda sa aur mewa.\n"
+}

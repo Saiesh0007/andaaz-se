@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andaaz Se — dadi's recipes, written down</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="mark">Andaaz Se <span class="mark-hi" lang="hi">अंदाज़ से</span></h1>
+    <p class="lede">Record dadi or nani explaining a recipe. Get one a first-timer can follow, with her words kept beside every guess.</p>
+    <p class="status" id="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <!-- 1. Her words -->
+    <section class="panel" id="input-panel" aria-labelledby="h-input">
+      <h2 id="h-input"><span class="num">1</span> Her words</h2>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Who is telling it?</span>
+          <input id="cook" type="text" value="Dadi" maxlength="40" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>She speaks</span>
+          <select id="lang">
+            <option value="hi-IN">Hindi / Hinglish</option>
+            <option value="en-IN">English</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="record">
+        <button class="mic" id="mic" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>
+          <span id="mic-label">Start listening</span>
+        </button>
+        <p class="hint" id="mic-hint">Put the phone near her and let her talk. Words appear below as she speaks.</p>
+      </div>
+
+      <label class="field">
+        <span>Transcript <em>(type or paste it here if the mic won't cooperate)</em></span>
+        <textarea id="transcript" rows="9" placeholder="Haan beta, sun. Gajar ka halwa banana hai na, toh pehle ek kilo gajar lena..."></textarea>
+        <span class="interim" id="interim" aria-live="polite"></span>
+      </label>
+
+      <div class="actions">
+        <button class="primary" id="go" type="button">Write the recipe</button>
+        <button class="link" id="sample" type="button">Try a sample: gajar ka halwa</button>
+      </div>
+    </section>
+
+    <!-- 2. Agent at work -->
+    <section class="panel" id="work-panel" hidden aria-labelledby="h-work">
+      <h2 id="h-work"><span class="num">2</span> Working it out <span class="timer" id="timer">0s</span></h2>
+      <p class="hint">A Strands agent on this laptop is reading her words and calling its kitchen tools. This takes a minute or two.</p>
+      <ol class="trace" id="live-trace" aria-live="polite">
+        <li class="pending">Reading what she said…</li>
+      </ol>
+    </section>
+
+    <!-- 3. The card -->
+    <section id="card-panel" hidden aria-labelledby="card-title">
+      <article class="card" id="card"></article>
+      <div class="actions card-actions">
+        <button class="primary" id="again" type="button">Record another</button>
+        <button class="ghost" id="print" type="button">Print card</button>
+      </div>
+    </section>
+
+    <!-- Saved -->
+    <section class="panel shelf" aria-labelledby="h-shelf">
+      <h2 id="h-shelf">Family cookbook</h2>
+      <ul class="saved" id="saved"><li class="empty">Recipes you make are saved here on this computer.</li></ul>
+    </section>
+  </main>
+
+  <footer class="foot">Runs entirely on this computer: Strands Agents + a local model through Ollama. Nothing is uploaded.</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

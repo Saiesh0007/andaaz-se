@@ -1,0 +1,4 @@
+strands-agents[ollama]>=1.70
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27

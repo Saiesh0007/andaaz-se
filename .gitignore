@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+recipes/*.json
+!recipes/.gitkeep
+!recipes/gajar-ka-halwa-d99d9e.json
+.github/modernize/
