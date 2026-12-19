@@ -149,10 +149,14 @@ async function poll(id) {
   } catch {
     return setTimeout(() => poll(id), 2000);
   }
-  renderTrace(els.liveTrace, job.trace, job.status !== "done" && job.status !== "error");
-  if (job.status === "done") {
+  const done = job.status === "done";
+  renderTrace(els.liveTrace, done ? job.recipe.trace : job.trace, !done && job.status !== "error");
+  if (done) {
     clearInterval(timerId);
-    showCard(job.recipe);
+    // The agent's tool calls often land in one burst at the end: let them be seen first.
+    const last = els.liveTrace.lastElementChild;
+    if (last) last.scrollIntoView({ behavior: "smooth", block: "end" });
+    setTimeout(() => showCard(job.recipe), 2500);
     loadSaved();
   } else if (job.status === "error") {
     clearInterval(timerId);
@@ -178,8 +182,11 @@ function describe(step) {
       return `<q>${esc(a.said || "no amount")}</q> ${esc(a.ingredient)} → <b>${esc(m ? m[1] : "?")}</b>`;
     }
     case "record_steps":
+      if (a.count == null) return esc(step.result);  // code-check notes carry no counts
       return `Wrote the method for <b>${esc(a.dish_name)}</b> as ${a.count} steps`;
     case "flag_sensory_cue":
+      if (a.cue && a.sentence_number != null) return `Cue from her sentence ${a.sentence_number}: ${esc(a.cue)}`;
+      if (a.step_number == null) return esc(step.result);
       return `Cue on step ${a.step_number}${a.cue ? `: ${esc(a.cue)}` : ""}`;
     case "nudge":
       return esc(step.result);

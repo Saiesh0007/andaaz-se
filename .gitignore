@@ -5,3 +5,7 @@ recipes/*.json
 !recipes/.gitkeep
 !recipes/gajar-ka-halwa-d99d9e.json
 .github/modernize/
+voiceover/build/
+voiceover/*.wav
+voiceover/*.mp4
+voiceover/*.mp3
