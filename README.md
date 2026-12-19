@@ -87,7 +87,7 @@ You need:
 - About 3 GB of free disk space and 8 GB+ of RAM. No GPU needed.
 
 ```powershell
-git clone <this repo> andaaz-se
+git clone https://github.com/Saiesh0007/andaaz-se.git andaaz-se
 cd andaaz-se
 .\setup.ps1      # once: creates .venv, installs packages, downloads qwen2.5:3b (~2 GB)
 .\run.ps1        # starts the server and opens http://localhost:8000
